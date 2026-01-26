@@ -12,9 +12,11 @@ class UserController extends Controller
      */
     public function index()
     {
-        $user =User::get();
 
-        return $user->roles;
+        $user =User::with('company')->with("phoneNumber")->get();
+     return $user;
+
+        // return $user->roles;
     //    $users = User::all();
     //    return view('user',compact('users'));
     }

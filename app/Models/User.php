@@ -11,7 +11,10 @@ class User extends Model
     // public function roles(){
     //     return $this->belongsToMany(Role::class,'user_role');
     // }
-     public function phoneNumber(){
+    public function company(){
+        return $this->hasOne(Company::class);
+    }
+    public function phoneNumber(){
         return $this->hasOnethrough(Phone_number::class, Company::class);
     }
 }
