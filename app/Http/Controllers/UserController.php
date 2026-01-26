@@ -38,8 +38,9 @@ class UserController extends Controller
         User::create([
             'name'   => $request->username,
             'email'=>$request->useremail,
-            'age'=> $request->usercity,
-        ])
+            'age'=> $request->userage,
+            'city'=> $request->usercity,
+        ]);
         return redirect()->route('user.index')->with('status','New USer Added Successfuly');
     }
 
@@ -48,7 +49,7 @@ class UserController extends Controller
      */
     public function show(string $id)
     {
-        $users = User::find($id);
+        $users = User::findOrFail($id);
 
        return view("viewuser", compact('users'));
     }
@@ -58,22 +59,38 @@ class UserController extends Controller
      */
     public function edit(User $user)
     {
-     return view("updateuser");
+        $users = User::find($user->id);
+     return view("updateuser", compact('users'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, User $user)
+    public function update(Request $request, string $id)
     {
-        //
+    //    $user = User::find($id);
+    //    $user->name =$request->username;
+    //    $user->email =$request->useremail;
+    //    $user->age =$request->userage;
+    //    $user->city =$request->usercity;
+    //    $user->save();
+    $user =User::where('id',$id)
+                 ->update([
+                    'name'=>$request->username,
+                    'email'=>$request->useremail,
+                    'age'=>$request->userage,
+                    'city'=>$request->usercity,
+                 ]);
+       return redirect()->route('user.index')->with('status','User Data Updated Successfuly');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(User $user)
+    public function destroy(string $id)
     {
-        //
+       $users = User::find($id);
+       $users->delete();
+       return redirect()->route('user.index')->with('status','User Data Deleted Successfuly');
     }
 }
